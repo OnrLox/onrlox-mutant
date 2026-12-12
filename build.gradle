@@ -33,7 +33,13 @@ minecraft {
     version = '1.12.2-14.23.5.2864'
     runDir = 'run'
     mappings = 'stable_39'
-    userdevClassifier = 'userdev3'
+}
+
+afterEvaluate {
+    def userdev = configurations.getByName('forgeGradleUserDevPackage')
+    userdev.dependencies.clear()
+    dependencies.add('forgeGradleUserDevPackage',
+        'net.minecraftforge:forge:1.12.2-14.23.5.2864:userdev3')
 }
 
 processResources {
