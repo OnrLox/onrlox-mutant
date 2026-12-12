@@ -1,0 +1,37 @@
+name: Build Mod
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Install Gradle 4.9
+        run: |
+          wget -q https://services.gradle.org/distributions/gradle-4.9-bin.zip -O /tmp/gradle.zip
+          sudo unzip -q /tmp/gradle.zip -d /opt
+          echo "/opt/gradle-4.9/bin" >> "$GITHUB_PATH"
+
+      - name: Prepare Forge 1.12.2 workspace
+        run: gradle setupDecompWorkspace --refresh-dependencies --no-daemon
+
+      - name: Compile mod
+        run: gradle clean build --no-daemon
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: onrlox_mutant-1.12.2
+          path: build/libs/*.jar
+          if-no-files-found: error
