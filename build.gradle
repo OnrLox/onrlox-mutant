@@ -5,6 +5,11 @@ buildscript {
         maven { url = 'https://maven.minecraftforge.net' }
         maven { url = 'https://repo.spongepowered.org/maven' }
     }
+
+    def forgeRepo = repositories.findByName('forge')
+    if (forgeRepo != null) {
+        forgeRepo.setUrl('https://files.minecraftforge.net/maven')
+    }
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
     }
