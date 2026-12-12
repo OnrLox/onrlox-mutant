@@ -22,8 +22,10 @@ buildscript {
         def zin = new java.util.jar.JarFile(fgJar)
         def zos = new java.util.jar.JarOutputStream(new java.io.FileOutputStream(tempJar))
         def entries = zin.entries()
+        def writtenNames = new java.util.HashSet()
         while (entries.hasMoreElements()) {
             def entry = entries.nextElement()
+            if (!writtenNames.add(entry.name)) continue
             def input = zin.getInputStream(entry)
             def data = input.bytes
             input.close()
