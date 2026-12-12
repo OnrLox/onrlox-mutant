@@ -1,5 +1,7 @@
 buildscript {
     repositories {
+        maven { url = 'https://maven.amadornes.com' }
+        jcenter()
         mavenCentral()
         maven { url = 'https://maven.minecraftforge.net' }
     }
