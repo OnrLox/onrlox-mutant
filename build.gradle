@@ -12,6 +12,7 @@ buildscript {
     }
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+        classpath 'org.ow2.asm:asm:5.2'
     }
 
     def fgJar = configurations.classpath.files.find { it.name.contains('ForgeGradle') }
