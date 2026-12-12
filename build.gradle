@@ -45,6 +45,11 @@ afterEvaluate {
         if (!accessTransformers.exists()) {
             accessTransformers.text = ''
         }
+        def joinedPatches = new File(destinationDir, 'joined.lzma')
+        def legacyBinaryPatches = new File(destinationDir, 'devbinpatches.pack.lzma')
+        if (joinedPatches.exists() && !legacyBinaryPatches.exists()) {
+            java.nio.file.Files.copy(joinedPatches.toPath(), legacyBinaryPatches.toPath())
+        }
         def patchDirectory = new File(destinationDir, 'patches')
         def patchArchive = new File(destinationDir, 'patches.zip')
         if (patchDirectory.isDirectory() && !patchArchive.exists()) {
