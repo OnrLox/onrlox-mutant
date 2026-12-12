@@ -12,7 +12,6 @@ buildscript {
     }
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
-        classpath 'org.ow2.asm:asm:5.2'
     }
 
     def fgJar = configurations.classpath.files.find { it.name.contains('ForgeGradle') }
@@ -33,16 +32,32 @@ buildscript {
             if (entry.name == 'net/minecraftforge/gradle/common/Constants.class') {
                 def oldBytes = oldUrl.getBytes('UTF-8')
                 def newBytes = newUrl.getBytes('UTF-8')
-                def reader = new org.objectweb.asm.ClassReader(data)
-                def writer = new org.objectweb.asm.ClassWriter(reader, 0)
-                def visitor = new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM5, writer) {
-                    @Override
-                    void visitLdcInsn(Object value) {
-                        super.visitLdcInsn(value == oldUrl ? newUrl : value)
+                def needle = new byte[3 + oldBytes.length]
+                needle[0] = 1
+                needle[1] = (byte)((oldBytes.length >> 8) & 0xff)
+                needle[2] = (byte)(oldBytes.length & 0xff)
+                System.arraycopy(oldBytes, 0, needle, 3, oldBytes.length)
+                def replacement = new byte[3 + newBytes.length]
+                replacement[0] = 1
+                replacement[1] = (byte)((newBytes.length >> 8) & 0xff)
+                replacement[2] = (byte)(newBytes.length & 0xff)
+                System.arraycopy(newBytes, 0, replacement, 3, newBytes.length)
+                int index = -1
+                for (int i = 0; i <= data.length - needle.length; i++) {
+                    boolean match = true
+                    for (int j = 0; j < needle.length; j++) {
+                        if (data[i + j] != needle[j]) { match = false; break }
                     }
+                    if (match) { index = i; break }
                 }
-                reader.accept(visitor, 0)
-                data = writer.toByteArray()
+                if (index >= 0) {
+                    def output = new byte[data.length - needle.length + replacement.length]
+                    System.arraycopy(data, 0, output, 0, index)
+                    System.arraycopy(replacement, 0, output, index, replacement.length)
+                    System.arraycopy(data, index + needle.length, output, index + replacement.length,
+                        data.length - index - needle.length)
+                    data = output
+                }
             }
             def outEntry = new java.util.jar.JarEntry(entry.name)
             outEntry.method = entry.method
