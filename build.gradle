@@ -40,6 +40,12 @@ afterEvaluate {
     userdev.dependencies.clear()
     dependencies.add('forgeGradleUserDevPackage',
         'net.minecraftforge:forge:1.12.2-14.23.5.2864:userdev3')
+    tasks.getByName('extractUserdev').doLast {
+        def accessTransformers = new File(destinationDir, 'merged_at.cfg')
+        if (!accessTransformers.exists()) {
+            accessTransformers.text = ''
+        }
+    }
 }
 
 processResources {
