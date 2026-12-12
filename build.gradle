@@ -13,6 +13,56 @@ buildscript {
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
     }
+
+    def fgJar = configurations.classpath.files.find { it.name.contains('ForgeGradle') }
+    if (fgJar != null) {
+        def oldUrl = 'https://maven.minecraftforge.net'
+        def newUrl = 'https://files.minecraftforge.net/maven'
+        def tempJar = new File(fgJar.parentFile, fgJar.name + '.patched')
+        def zin = new java.util.jar.JarFile(fgJar)
+        def zos = new java.util.jar.JarOutputStream(new java.io.FileOutputStream(tempJar))
+        def entries = zin.entries()
+        while (entries.hasMoreElements()) {
+            def entry = entries.nextElement()
+            def input = zin.getInputStream(entry)
+            def data = input.bytes
+            input.close()
+            if (entry.name == 'net/minecraftforge/gradle/common/Constants.class') {
+                def oldBytes = oldUrl.getBytes('UTF-8')
+                def newBytes = newUrl.getBytes('UTF-8')
+                int index = -1
+                for (int i = 0; i <= data.length - oldBytes.length; i++) {
+                    boolean match = true
+                    for (int j = 0; j < oldBytes.length; j++) {
+                        if (data[i + j] != oldBytes[j]) { match = false; break }
+                    }
+                    if (match) {
+                        index = i
+                        break
+                    }
+                }
+                if (index >= 0) {
+                    data[index - 2] = (byte)((newBytes.length >> 8) & 0xff)
+                    data[index - 1] = (byte)(newBytes.length & 0xff)
+                    def output = new byte[data.length - oldBytes.length + newBytes.length]
+                    System.arraycopy(data, 0, output, 0, index)
+                    System.arraycopy(newBytes, 0, output, index, newBytes.length)
+                    System.arraycopy(data, index + oldBytes.length, output, index + newBytes.length,
+                        data.length - index - oldBytes.length)
+                    data = output
+                }
+            }
+            def outEntry = new java.util.jar.JarEntry(entry.name)
+            outEntry.method = entry.method
+            outEntry.time = entry.time
+            zos.putNextEntry(outEntry)
+            zos.write(data)
+            zos.closeEntry()
+        }
+        zos.close()
+        zin.close()
+        if (fgJar.delete()) tempJar.renameTo(fgJar)
+    }
 }
 apply plugin: 'net.minecraftforge.gradle.forge'
 
