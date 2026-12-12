@@ -23,16 +23,6 @@ jobs:
           sudo unzip -q /tmp/gradle.zip -d /opt
           echo "/opt/gradle-4.10.3/bin" >> "$GITHUB_PATH"
 
-      - name: Check out Artifactural
-        uses: actions/checkout@v4
-        with:
-          repository: MinecraftForge/Artifactural
-          ref: b480d66d92400d4c1802d9d420a5d93b9eb9eb17
-          path: artifactural
-
-      - name: Publish Artifactural locally
-        run: gradle -p artifactural publishToMavenLocal --no-daemon
-
       - name: Compile Forge mod
         run: gradle clean build --no-daemon
 
