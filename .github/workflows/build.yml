@@ -23,6 +23,11 @@ jobs:
           sudo unzip -q /tmp/gradle.zip -d /opt
           echo "/opt/gradle-4.9/bin" >> "$GITHUB_PATH"
 
+      - name: Inspect Forge userdev3 contents
+        run: |
+          curl -fsSL https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.2-14.23.5.2864/forge-1.12.2-14.23.5.2864-userdev3.jar -o /tmp/userdev3.jar
+          unzip -Z1 /tmp/userdev3.jar | head -n 100
+
       - name: Prepare Forge 1.12.2 workspace
         run: gradle setupDecompWorkspace --refresh-dependencies --no-daemon
 
