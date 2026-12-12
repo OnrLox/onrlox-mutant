@@ -29,7 +29,7 @@ jobs:
           unzip -p /tmp/userdev3.jar patches/net/minecraft/world/storage/loot/LootPool.java.patch | head -n 16
 
       - name: Prepare Forge 1.12.2 workspace
-        run: gradle setupDecompWorkspace --refresh-dependencies --no-daemon
+        run: gradle setupCIWorkspace --refresh-dependencies --no-daemon
 
       - name: Compile mod
         run: gradle clean build --no-daemon
