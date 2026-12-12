@@ -23,6 +23,11 @@ jobs:
           sudo unzip -q /tmp/gradle.zip -d /opt
           echo "/opt/gradle-4.9/bin" >> "$GITHUB_PATH"
 
+      - name: Download legacy Forge userdev artifact
+        run: |
+          mkdir -p libs
+          curl -fL https://files.minecraftforge.net/maven/net/minecraftforge/forge/1.12.2-14.23.5.2864/forge-1.12.2-14.23.5.2864-userdev.jar -o libs/forge-1.12.2-14.23.5.2864-userdev.jar
+
       - name: Prepare Forge 1.12.2 workspace
         run: gradle setupDecompWorkspace --refresh-dependencies --no-daemon
 
