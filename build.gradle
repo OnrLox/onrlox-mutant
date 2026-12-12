@@ -32,27 +32,16 @@ buildscript {
             if (entry.name == 'net/minecraftforge/gradle/common/Constants.class') {
                 def oldBytes = oldUrl.getBytes('UTF-8')
                 def newBytes = newUrl.getBytes('UTF-8')
-                int index = -1
-                for (int i = 0; i <= data.length - oldBytes.length; i++) {
-                    boolean match = true
-                    for (int j = 0; j < oldBytes.length; j++) {
-                        if (data[i + j] != oldBytes[j]) { match = false; break }
-                    }
-                    if (match) {
-                        index = i
-                        break
+                def reader = new org.objectweb.asm.ClassReader(data)
+                def writer = new org.objectweb.asm.ClassWriter(reader, 0)
+                def visitor = new org.objectweb.asm.ClassVisitor(org.objectweb.asm.Opcodes.ASM5, writer) {
+                    @Override
+                    void visitLdcInsn(Object value) {
+                        super.visitLdcInsn(value == oldUrl ? newUrl : value)
                     }
                 }
-                if (index >= 0) {
-                    data[index - 2] = (byte)((newBytes.length >> 8) & 0xff)
-                    data[index - 1] = (byte)(newBytes.length & 0xff)
-                    def output = new byte[data.length - oldBytes.length + newBytes.length]
-                    System.arraycopy(data, 0, output, 0, index)
-                    System.arraycopy(newBytes, 0, output, index, newBytes.length)
-                    System.arraycopy(data, index + oldBytes.length, output, index + newBytes.length,
-                        data.length - index - oldBytes.length)
-                    data = output
-                }
+                reader.accept(visitor, 0)
+                data = writer.toByteArray()
             }
             def outEntry = new java.util.jar.JarEntry(entry.name)
             outEntry.method = entry.method
