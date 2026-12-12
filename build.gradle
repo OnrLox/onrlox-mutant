@@ -67,6 +67,12 @@ afterEvaluate {
             }
             zip.close()
         }
+        ['sources.zip', 'resources.zip'].each { archiveName ->
+            def archive = new File(destinationDir, archiveName)
+            if (!archive.exists()) {
+                new java.util.zip.ZipOutputStream(new FileOutputStream(archive)).close()
+            }
+        }
     }
 }
 
