@@ -4,7 +4,7 @@ buildscript {
         maven { url = 'https://maven.minecraftforge.net' }
     }
     configurations.classpath.resolutionStrategy.dependencySubstitution {
-        substitute module('com.amadornes:artifactural') with module('net.minecraftforge:artifactural:1.0.0')
+        substitute module('com.amadornes:artifactural') using module('net.minecraftforge:artifactural:1.0.0')
     }
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:3.0.23'
