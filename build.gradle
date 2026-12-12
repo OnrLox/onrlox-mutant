@@ -6,10 +6,6 @@ buildscript {
         maven { url = 'https://repo.spongepowered.org/maven' }
     }
 
-    def forgeRepo = repositories.findByName('forge')
-    if (forgeRepo != null) {
-        forgeRepo.setUrl('https://files.minecraftforge.net/maven')
-    }
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
     }
@@ -23,7 +19,6 @@ sourceCompatibility = targetCompatibility = '1.8'
 
 repositories {
     mavenCentral()
-    flatDir { dirs 'libs' }
     maven { url = 'https://files.minecraftforge.net/maven' }
     maven { url = 'https://maven.minecraftforge.net' }
     maven { url = 'https://repo.spongepowered.org/maven' }
@@ -38,6 +33,7 @@ minecraft {
     version = '1.12.2-14.23.5.2864'
     runDir = 'run'
     mappings = 'stable_39'
+    userdevClassifier = 'userdev3'
 }
 
 processResources {
