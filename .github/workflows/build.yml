@@ -17,11 +17,11 @@ jobs:
           distribution: temurin
           java-version: '8'
 
-      - name: Install Gradle 4.9
+      - name: Install Gradle 4.10.3
         run: |
-          wget -q https://services.gradle.org/distributions/gradle-4.9-bin.zip -O /tmp/gradle.zip
+          wget -q https://services.gradle.org/distributions/gradle-4.10.3-bin.zip -O /tmp/gradle.zip
           sudo unzip -q /tmp/gradle.zip -d /opt
-          echo "/opt/gradle-4.9/bin" >> "$GITHUB_PATH"
+          echo "/opt/gradle-4.10.3/bin" >> "$GITHUB_PATH"
 
       - name: Check out Artifactural
         uses: actions/checkout@v4
