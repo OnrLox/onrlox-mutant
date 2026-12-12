@@ -23,6 +23,11 @@ jobs:
           sudo unzip -q /tmp/gradle.zip -d /opt
           echo "/opt/gradle-4.9/bin" >> "$GITHUB_PATH"
 
+      - name: Inspect userdev3 patch format
+        run: |
+          curl -fsSL https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.2-14.23.5.2864/forge-1.12.2-14.23.5.2864-userdev3.jar -o /tmp/userdev3.jar
+          unzip -p /tmp/userdev3.jar patches/net/minecraft/world/storage/loot/LootPool.java.patch | head -n 16
+
       - name: Prepare Forge 1.12.2 workspace
         run: gradle setupDecompWorkspace --refresh-dependencies --no-daemon
 
