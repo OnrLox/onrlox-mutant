@@ -45,6 +45,28 @@ afterEvaluate {
         if (!accessTransformers.exists()) {
             accessTransformers.text = ''
         }
+        def patchDirectory = new File(destinationDir, 'patches')
+        def patchArchive = new File(destinationDir, 'patches.zip')
+        if (patchDirectory.isDirectory() && !patchArchive.exists()) {
+            def zip = new java.util.zip.ZipOutputStream(new FileOutputStream(patchArchive))
+            patchDirectory.eachFileRecurse { patchFile ->
+                if (patchFile.isFile()) {
+                    def relativePath = patchFile.absolutePath
+                        .substring(destinationDir.absolutePath.length() + 1)
+                        .replace('\\', '/')
+                    zip.putNextEntry(new java.util.zip.ZipEntry(relativePath))
+                    patchFile.withInputStream { input ->
+                        byte[] buffer = new byte[8192]
+                        int count
+                        while ((count = input.read(buffer)) != -1) {
+                            zip.write(buffer, 0, count)
+                        }
+                    }
+                    zip.closeEntry()
+                }
+            }
+            zip.close()
+        }
     }
 }
 
