@@ -28,6 +28,12 @@ jobs:
           curl -fsSL https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.2-14.23.5.2864/forge-1.12.2-14.23.5.2864-userdev3.jar -o /tmp/userdev3.jar
           unzip -l /tmp/userdev3.jar | head -n 100
           unzip -p /tmp/userdev3.jar config.json || true
+          for version in 2864 2860 2859 2858 2855 2854 2847 2840 2838 2768 2759; do
+            base="https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.2-14.23.5.${version}/forge-1.12.2-14.23.5.${version}"
+            legacy=$(curl -s -o /dev/null -w '%{http_code}' "${base}-userdev.jar")
+            modern=$(curl -s -o /dev/null -w '%{http_code}' "${base}-userdev3.jar")
+            echo "Forge ${version}: userdev=${legacy}, userdev3=${modern}"
+          done
 
       - name: Prepare Forge workspace
         run: gradle setupCIWorkspace --refresh-dependencies --stacktrace --no-daemon
