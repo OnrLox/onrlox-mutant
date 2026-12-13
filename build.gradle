@@ -2,31 +2,18 @@ buildscript {
     repositories {
         mavenCentral()
         maven { url = 'https://files.minecraftforge.net/maven' }
-        maven { url = 'https://repo.spongepowered.org/maven' }
+        maven { url = 'https://maven.minecraftforge.net' }
     }
     dependencies {
         classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
-        classpath 'org.spongepowered:mixingradle:0.6-SNAPSHOT'
     }
 }
 apply plugin: 'net.minecraftforge.gradle.forge'
-apply plugin: 'org.spongepowered.mixin'
 
 version = '1.0.0'
 group = 'onrlox'
 archivesBaseName = 'onrlox_mutant'
 sourceCompatibility = targetCompatibility = '1.8'
-
-repositories {
-    mavenCentral()
-    maven { url = 'https://files.minecraftforge.net/maven' }
-    maven { url = 'https://maven.minecraftforge.net' }
-    maven { url = 'https://repo.spongepowered.org/maven' }
-}
-
-dependencies {
-    compile 'org.spongepowered:mixin:0.8.5'
-}
 
 minecraft {
     version = '1.12.2-14.23.5.2847'
@@ -34,22 +21,10 @@ minecraft {
     mappings = 'stable_39'
 }
 
-sourceSets.main.ext.refMap = 'mixins.onrlox_mutant.refmap.json'
-
 processResources {
-    inputs.property 'version', project.version
+    inputs.property "version", project.version
     from(sourceSets.main.resources.srcDirs) {
         include 'mcmod.info'
         expand 'version': project.version
-    }
-}
-
-jar {
-    manifest {
-        attributes(
-            'FMLCorePlugin': 'onrlox.MutantCoreMod',
-            'FMLCorePluginContainsFMLMod': 'true',
-            'MixinConfigs': 'mixins.onrlox_mutant.json'
-        )
     }
 }

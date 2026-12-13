@@ -24,9 +24,7 @@ public class MutantPackets {
     }
 
     public static void openGui(EntityPlayer p) {
-        if (p instanceof EntityPlayerMP) {
-            MutantMod.NET.sendTo(new OpenGui(), (EntityPlayerMP) p);
-        }
+        MutantMod.NET.sendTo(new OpenGui(), (EntityPlayerMP) p);
     }
 
     public static void sendSelect(String name) {

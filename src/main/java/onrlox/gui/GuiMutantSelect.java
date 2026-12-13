@@ -6,7 +6,7 @@ import net.minecraft.client.gui.GuiScreen;
 import onrlox.network.MutantPackets;
 
 public class GuiMutantSelect extends GuiScreen {
-    private static final String[] NAMES = {"OnrLox", "Bobby1545", "Chris1545", "BoraLo", "Catalina", "Great Master"};
+    private static final String[] NAMES = {"OnrLox", "Bobby1545", "Chris1545", "BoraLo", "Catalina", "Great Master", "UnbraX"};
 
     @Override
     public void initGui() {
