@@ -34,9 +34,7 @@ minecraft {
     mappings = 'stable_39'
 }
 
-mixin {
-    add sourceSets.main, 'mixins.onrlox_mutant.refmap.json'
-}
+sourceSets.main.ext.refMap = 'mixins.onrlox_mutant.refmap.json'
 
 processResources {
     inputs.property 'version', project.version

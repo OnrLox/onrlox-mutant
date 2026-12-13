@@ -12,7 +12,7 @@ import onrlox.entity.EntityMutantPotion;
 
 public class ItemMutantPotion extends Item {
     public ItemMutantPotion() {
-        setUnlocalizedName("mutant_potion");
+        setTranslationKey("mutant_potion");
         setRegistryName("onrlox_mutant", "mutant_potion");
         setCreativeTab(CreativeTabs.MISC);
         setMaxStackSize(16);

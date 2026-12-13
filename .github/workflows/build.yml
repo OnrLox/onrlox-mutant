@@ -26,26 +26,6 @@ jobs:
       - name: Prepare Forge workspace
         run: gradle setupCIWorkspace --refresh-dependencies --stacktrace --no-daemon
 
-      - name: Inspect mapped Minecraft item API
-        run: |
-          cat > /tmp/inspect-item.gradle <<'EOF'
-          allprojects {
-              afterEvaluate {
-                  tasks.create('inspectItemApi') {
-                      doLast {
-                          def urls = sourceSets.main.compileClasspath.files.collect { it.toURI().toURL() } as URL[]
-                          def loader = new URLClassLoader(urls, getClass().classLoader)
-                          def item = loader.loadClass('net.minecraft.item.Item')
-                          item.methods.findAll { it.name.toLowerCase().contains('local') || it.name.toLowerCase().contains('translation') }.each {
-                              println "MAPPED_ITEM_METHOD: ${it}"
-                          }
-                      }
-                  }
-              }
-          }
-          EOF
-          gradle -I /tmp/inspect-item.gradle inspectItemApi --no-daemon
-
       - name: Compile Forge mod
         run: gradle clean build --stacktrace --no-daemon
 
