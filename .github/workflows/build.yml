@@ -17,14 +17,17 @@ jobs:
           distribution: temurin
           java-version: '8'
 
-      - name: Install Gradle 4.10.3
+      - name: Install Gradle 4.9
         run: |
-          wget -q https://services.gradle.org/distributions/gradle-4.10.3-bin.zip -O /tmp/gradle.zip
+          wget -q https://services.gradle.org/distributions/gradle-4.9-bin.zip -O /tmp/gradle.zip
           sudo unzip -q /tmp/gradle.zip -d /opt
-          echo "/opt/gradle-4.10.3/bin" >> "$GITHUB_PATH"
+          echo "/opt/gradle-4.9/bin" >> "$GITHUB_PATH"
+
+      - name: Prepare Forge workspace
+        run: gradle setupCIWorkspace --refresh-dependencies --stacktrace --no-daemon
 
       - name: Compile Forge mod
-        run: gradle clean build --no-daemon
+        run: gradle clean build --stacktrace --no-daemon
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
