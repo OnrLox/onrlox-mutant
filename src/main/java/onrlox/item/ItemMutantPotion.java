@@ -18,6 +18,10 @@ public class ItemMutantPotion extends Item {
         setMaxStackSize(16);
     }
 
+    // Büyülü parıltı (enchant glint) efekti
+    @Override
+    public boolean hasEffect(ItemStack stack) { return true; }
+
     @Override
     public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer p, EnumHand hand) {
         ItemStack stack = p.getHeldItem(hand);
