@@ -27,10 +27,17 @@ public class EntityMutantPotion extends EntityThrowable {
             lastAirX = posX; lastAirY = posY; lastAirZ = posZ;
         }
         // Sadece yere değince titrer (havadayken titremez)
-        if (onGround) landed = true;
+        // Yere değme: onGround veya dikey çarpışma (ikisinden biri olursa yere inmiş sayılır)
+        boolean ground = onGround || collidedVertically;
+        if (ground && !landed && !world.isRemote) {
+            landed = true;
+            if (getThrower() instanceof net.minecraft.entity.player.EntityPlayer)
+                ((net.minecraft.entity.player.EntityPlayer) getThrower()).sendMessage(
+                    new net.minecraft.util.text.TextComponentString("[Mutant] Iksir yere indi"));
+        }
         if (landed) {
             shakeTicks++;
-            if (onGround) {
+            if (ground) {
                 this.motionX = (rand.nextFloat() - 0.5) * 0.08;
                 this.motionZ = (rand.nextFloat() - 0.5) * 0.08;
             }
@@ -54,6 +61,9 @@ public class EntityMutantPotion extends EntityThrowable {
             for (EntityPlayer p : near) {
                 if (p.getDistance(lastAirX, lastAirY, lastAirZ) <= 5.0) MutantPackets.openGui(p);
             }
+            if (getThrower() instanceof EntityPlayer)
+                ((EntityPlayer) getThrower()).sendMessage(
+                    new net.minecraft.util.text.TextComponentString("[Mutant] GUI aciliyor"));
             // Atan oyuncuya (bize) da menü aç
             if (getThrower() instanceof EntityPlayer) {
                 MutantPackets.openGui((EntityPlayer) getThrower());

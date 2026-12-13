@@ -62,6 +62,7 @@ public class MutantPackets {
                     target.getEntityData().setString("onrlox_skin",
                         m.name.toLowerCase().replace(" ", ""));
                     target.addPotionEffect(new PotionEffect(MutantEffect.INSTANCE, MUTANT_DURATION_TICKS, 0));
+                    target.sendMessage(new net.minecraft.util.text.TextComponentString("[Mutant] Efekt alindi"));
                 }
             });
             return null;
