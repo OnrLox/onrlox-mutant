@@ -27,55 +27,9 @@ dependencies {
 }
 
 minecraft {
-    version = '1.12.2-14.23.5.2864'
+    version = '1.12.2-14.23.5.2847'
     runDir = 'run'
     mappings = 'stable_39'
-}
-
-afterEvaluate {
-    def userdev = configurations.getByName('forgeGradleUserDevPackage')
-    userdev.dependencies.clear()
-    dependencies.add('forgeGradleUserDevPackage',
-        'net.minecraftforge:forge:1.12.2-14.23.5.2864:userdev3')
-    tasks.getByName('extractUserdev').doLast {
-        def accessTransformers = new File(destinationDir, 'merged_at.cfg')
-        if (!accessTransformers.exists()) {
-            accessTransformers.text = ''
-        }
-        def joinedPatches = new File(destinationDir, 'joined.lzma')
-        def legacyBinaryPatches = new File(destinationDir, 'devbinpatches.pack.lzma')
-        if (joinedPatches.exists() && !legacyBinaryPatches.exists()) {
-            java.nio.file.Files.copy(joinedPatches.toPath(), legacyBinaryPatches.toPath())
-        }
-        def patchDirectory = new File(destinationDir, 'patches')
-        def patchArchive = new File(destinationDir, 'patches.zip')
-        if (patchDirectory.isDirectory() && !patchArchive.exists()) {
-            def zip = new java.util.zip.ZipOutputStream(new FileOutputStream(patchArchive))
-            patchDirectory.eachFileRecurse { patchFile ->
-                if (patchFile.isFile()) {
-                    def relativePath = patchFile.absolutePath
-                        .substring(destinationDir.absolutePath.length() + 1)
-                        .replace('\\', '/')
-                    zip.putNextEntry(new java.util.zip.ZipEntry(relativePath))
-                    patchFile.withInputStream { input ->
-                        byte[] buffer = new byte[8192]
-                        int count
-                        while ((count = input.read(buffer)) != -1) {
-                            zip.write(buffer, 0, count)
-                        }
-                    }
-                    zip.closeEntry()
-                }
-            }
-            zip.close()
-        }
-        ['sources.zip', 'resources.zip'].each { archiveName ->
-            def archive = new File(destinationDir, archiveName)
-            if (!archive.exists()) {
-                new java.util.zip.ZipOutputStream(new FileOutputStream(archive)).close()
-            }
-        }
-    }
 }
 
 processResources {

@@ -7,4 +7,4 @@
 3. **Build Mod** iş akışını seçip **Run workflow** düğmesine bas (veya `main` dalına push yap).
 4. Tamamlanan çalışmanın **Artifacts** bölümünden `onrlox_mutant-1.12.2` dosyasını indir.
 
-Derleme Java 8, Gradle 4.10.3, ForgeGradle 3.0.23 ve Forge 1.12.2-14.23.5.2864 kullanır. Mixin API bağımlılığı da Gradle dosyasına eklidir.
+Derleme Java 8, Gradle 4.9, ForgeGradle 2.3 ve Forge 1.12.2-14.23.5.2847 kullanır. Forge'un bu sürümü, eski ForgeGradle ile uyumlu `userdev` paketini sağlar. Mixin API bağımlılığı Gradle dosyasına eklidir.
