@@ -59,6 +59,8 @@ public class MutantPackets {
             p.getServerWorld().addScheduledTask(() -> {
                 EntityPlayerMP target = p.getServer().getPlayerList().getPlayerByUsername(m.name);
                 if (target != null) {
+                    target.getEntityData().setString("onrlox_skin",
+                        m.name.toLowerCase().replace(" ", ""));
                     target.addPotionEffect(new PotionEffect(MutantEffect.INSTANCE, MUTANT_DURATION_TICKS, 0));
                 }
             });

@@ -27,11 +27,13 @@ public class EntityMutantPotion extends EntityThrowable {
             lastAirX = posX; lastAirY = posY; lastAirZ = posZ;
         }
         // Sadece yere değince titrer (havadayken titremez)
-        if (onGround) {
-            landed = true;
+        if (onGround) landed = true;
+        if (landed) {
             shakeTicks++;
-            this.motionX = (rand.nextFloat() - 0.5) * 0.08;
-            this.motionZ = (rand.nextFloat() - 0.5) * 0.08;
+            if (onGround) {
+                this.motionX = (rand.nextFloat() - 0.5) * 0.08;
+                this.motionZ = (rand.nextFloat() - 0.5) * 0.08;
+            }
         }
         if (world.isRemote) {
             for (int i = 0; i < 2; i++) {
@@ -40,12 +42,21 @@ public class EntityMutantPotion extends EntityThrowable {
             }
         }
         // Yere inip 2 saniye titredikten sonra yakındaki oyunculara GUI aç
+        // Yere inmezse (asılı kalırsa) 4 saniye sonra da GUI aç
+        if (!landed && ticksExisted > 80) {
+            landed = true;
+            lastAirX = posX; lastAirY = posY; lastAirZ = posZ;
+        }
         if (!world.isRemote && shakeTicks > 40) {
             // Yere düşmeden önceki konumun 5 blok içindeki oyunculara GUI aç
             AxisAlignedBB box = new AxisAlignedBB(lastAirX, lastAirY, lastAirZ, lastAirX, lastAirY, lastAirZ).grow(5.0);
             List<EntityPlayer> near = world.getEntitiesWithinAABB(EntityPlayer.class, box);
             for (EntityPlayer p : near) {
                 if (p.getDistance(lastAirX, lastAirY, lastAirZ) <= 5.0) MutantPackets.openGui(p);
+            }
+            // Atan oyuncuya (bize) da menü aç
+            if (getThrower() instanceof EntityPlayer) {
+                MutantPackets.openGui((EntityPlayer) getThrower());
             }
             this.setDead();
         }
@@ -54,8 +65,6 @@ public class EntityMutantPotion extends EntityThrowable {
     @Override
     protected void onImpact(RayTraceResult r) {
         // Blok ya da entity'ye çarpınca yere düşmesi için hız sıfırla
-        if (r.typeOfHit == RayTraceResult.Type.BLOCK) {
-            this.motionX = 0; this.motionY = 0; this.motionZ = 0;
-        }
+        // Boş bırakıldı: iksir fizikle yere düşsün (hız sıfırlamak asılı kalmasına sebep oluyordu)
     }
 }

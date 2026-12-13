@@ -9,6 +9,8 @@ import onrlox.entity.EntityMutantPotion;
 // Fırlatılan iksir için çizici (renderer). Sadece client'ta çalışır.
 public final class ClientSetup {
     public static void register() {
+        RenderingRegistry.registerEntityRenderingHandler(onrlox.entity.EntityMutantMount.class,
+            RenderMutantMount::new);
         RenderingRegistry.registerEntityRenderingHandler(EntityMutantPotion.class,
             manager -> new RenderSnowball<>(manager, RegistryHandler.MUTANT_POTION,
                 Minecraft.getMinecraft().getRenderItem()));

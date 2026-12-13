@@ -35,6 +35,8 @@ public class MutantMod {
                 == net.minecraftforge.fml.relauncher.Side.CLIENT) {
             onrlox.client.ClientSetup.register();
         }
+        EntityRegistry.registerModEntity(new ResourceLocation(MODID, "mutant_mount"),
+            onrlox.entity.EntityMutantMount.class, "mutant_mount", 1, this, 64, 1, true);
         EntityRegistry.registerModEntity(new ResourceLocation(MODID, "mutant_potion"),
             onrlox.entity.EntityMutantPotion.class, "mutant_potion", 0, this, 64, 10, true);
     }
