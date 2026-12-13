@@ -31,6 +31,10 @@ public class MutantMod {
                 return id == GUI_MUTANT ? new GuiMutantSelect() : null;
             }
         });
+        if (net.minecraftforge.fml.common.FMLCommonHandler.instance().getSide()
+                == net.minecraftforge.fml.relauncher.Side.CLIENT) {
+            onrlox.client.ClientSetup.register();
+        }
         EntityRegistry.registerModEntity(new ResourceLocation(MODID, "mutant_potion"),
             onrlox.entity.EntityMutantPotion.class, "mutant_potion", 0, this, 64, 10, true);
     }

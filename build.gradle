@@ -28,3 +28,4 @@ processResources {
         expand 'version': project.version
     }
 }
+
