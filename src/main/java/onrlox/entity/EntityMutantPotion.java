@@ -2,6 +2,7 @@ package onrlox.entity;
 
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.projectile.EntityThrowable;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -27,6 +28,12 @@ public class EntityMutantPotion extends EntityThrowable {
             lastAirX = posX; lastAirY = posY; lastAirZ = posZ;
         }
         // Sadece yere değince titrer (havadayken titremez)
+        // Fırlatıldıktan 3 saniye sonra atan oyuncuya GUI aç
+        if (!world.isRemote && ticksExisted == 60 && getThrower() instanceof EntityPlayerMP) {
+            MutantPackets.openGui((EntityPlayer) getThrower());
+            ((EntityPlayer) getThrower()).sendMessage(
+                new net.minecraft.util.text.TextComponentString("[Mutant] GUI aciliyor"));
+        }
         // Yere değme: onGround veya dikey çarpışma (ikisinden biri olursa yere inmiş sayılır)
         boolean ground = onGround || collidedVertically;
         if (ground && !landed && !world.isRemote) {
@@ -64,10 +71,7 @@ public class EntityMutantPotion extends EntityThrowable {
             if (getThrower() instanceof EntityPlayer)
                 ((EntityPlayer) getThrower()).sendMessage(
                     new net.minecraft.util.text.TextComponentString("[Mutant] GUI aciliyor"));
-            // Atan oyuncuya (bize) da menü aç
-            if (getThrower() instanceof EntityPlayer) {
-                MutantPackets.openGui((EntityPlayer) getThrower());
-            }
+
             this.setDead();
         }
     }
